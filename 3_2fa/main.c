@@ -31,18 +31,18 @@ int main(void) {
     size_t k = read_size();
 
     if (n == 0 || k == 0) {
-        fprintf(stderr, "Ошибка: n и k должны быть положительными числами в пределах SIZE_MAX\n");
+        fprintf(stderr, "n и k должны быть положительными числами в пределах SIZE_MAX\n");
         return 1;
     }
 
     if (n > SIZE_MAX / sizeof(Talk)) {
-        fprintf(stderr, "Ошибка: переполнение при выделении памяти\n");
+        fprintf(stderr, "Переполнение при выделении памяти\n");
         return 1;
     }
 
     Talk *talks = (Talk *)malloc(n * sizeof(Talk));
     if (talks == NULL) {
-        fprintf(stderr, "Ошибка: недостаточно памяти\n");
+        fprintf(stderr, "Недостаточно памяти\n");
         return 1;
     }
 
@@ -52,13 +52,13 @@ int main(void) {
         unsigned int finish_h = 0, finish_m = 0;
         
         if (scanf("%u %u:%u %u:%u", &id, &start_h, &start_m, &finish_h, &finish_m) != 5) {
-            fprintf(stderr, "Ошибка: неверный формат ввода заявки\n");
+            fprintf(stderr, "Неверный формат ввода\n");
             free(talks);
             return 1;
         }
 
         if (start_h > 23 || start_m > 59 || finish_h > 23 || finish_m > 59) {
-            fprintf(stderr, "Ошибка: некорректное время\n");
+            fprintf(stderr, "Некорректное время\n");
             free(talks);
             return 1;
         }
@@ -67,7 +67,7 @@ int main(void) {
         unsigned int finish = finish_h * 60 + finish_m;
 
         if (start >= finish) {
-            fprintf(stderr, "Ошибка: начало должно быть строго меньше конца\n");
+            fprintf(stderr, "Начало должно быть строго меньше конца\n");
             free(talks);
             return 1;
         }

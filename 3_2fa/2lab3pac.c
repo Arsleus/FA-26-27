@@ -64,6 +64,17 @@ status_t find_max_talks(const Talk *talks, size_t count, size_t halls, size_t *o
         if (best_hall != SIZE_MAX) {
             hall_free_time[best_hall] = sorted_talks[i].finish_time;
             scheduled_count++;
+        } else {
+            size_t worst_hall = 0;
+            for (size_t j = 1; j < halls; j++) {
+                if (hall_free_time[j] > hall_free_time[worst_hall]) {
+                    worst_hall = j;
+                }
+            }
+
+            if (sorted_talks[i].finish_time < hall_free_time[worst_hall]) {
+                hall_free_time[worst_hall] = sorted_talks[i].finish_time;
+            }
         }
     }
 
