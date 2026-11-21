@@ -60,6 +60,43 @@ static void print_mail(const Mail *mail) {
     }
 }
 
+static void demo_string(void) {
+    String a = {0};
+    String b = {0};
+    String c = {0};
+    String *d = NULL;
+    int cmp = 0;
+    int eq = 0;
+
+    if (string_create("abc", &a) != STATUS_OK ||
+        string_create("abcd", &b) != STATUS_OK) {
+        string_free(&a);
+        string_free(&b);
+        return;
+    }
+
+    string_compare(&a, &b, &cmp);
+    string_equals(&a, &a, &eq);
+
+    printf("a: %s\n", a.data);
+    printf("b: %s\n", b.data);
+    printf("compare: %d\n", cmp);
+    printf("equals: %d\n", eq);
+
+    if (string_copy(&c, &a) == STATUS_OK &&
+        string_copy_new(&a, &d) == STATUS_OK &&
+        string_concat(&c, &b) == STATUS_OK) {
+        printf("copy: %s\n", c.data);
+        printf("copy_new: %s\n", d->data);
+    }
+
+    string_free(&a);
+    string_free(&b);
+    string_free(&c);
+    string_free(d);
+    free(d);
+}
+
 int main(void) {
     printf("Почтового отделение\n");
     
@@ -149,6 +186,7 @@ int main(void) {
         printf("4 - Отсортировать и вывести все письма\n");
         printf("5 - Показать доставленные письма\n");
         printf("6 - Показать просроченные письма\n");
+        printf("7 - Демонстрация String\n");
         printf("0 - Выход\n");
         printf("Выбор: ");
         
@@ -377,6 +415,9 @@ int main(void) {
                 free(overdue);
                 break;
             }
+            case 7:
+                demo_string();
+                break;
             case 0:
                 printf("Завершение\n");
                 break;
