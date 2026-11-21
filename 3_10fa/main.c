@@ -95,4 +95,16 @@ int main(int argc, char *argv[]) {
 
         free(line);
     }
+    if (fclose(in) != 0) {
+        fprintf(stderr, "Ошибка: не удалось закрыть файл '%s'.\n", argv[1]);
+        fclose(out);
+        return 1;
+    }
+
+    if (fclose(out) != 0) {
+        fprintf(stderr, "Ошибка: не удалось закрыть файл '%s'.\n", argv[2]);
+        return 1;
+    }
+
+    return 0;
 }
