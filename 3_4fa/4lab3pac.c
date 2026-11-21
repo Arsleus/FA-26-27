@@ -187,7 +187,7 @@ static int is_digits_exact_len(const char *str, size_t expected_len) {
     return (len == expected_len) ? 1 : 0;
 }
 
-status_t address_create(Address *addr, const char *city, const char *street, unsigned int house, const char *building, unsigned int apt, const char *postal) {
+status_t address_create(Address *addr, const char *city, const char *street, int house, const char *building, int apt, const char *postal) {
     if (addr == NULL || city == NULL || street == NULL || building == NULL || postal == NULL) {
         return STATUS_ERR_NULL_ARG;
     }
@@ -311,7 +311,7 @@ status_t mail_create(Mail *mail, const Address *recipient, double weight, double
         }
     }
 
-    mail->weight = (weight < 0.0) ? 0.0 : weight;
+    mail->weight = weight;
 
     status_t st = address_create(&mail->recipient, 
                                  recipient->city.data, 
@@ -476,7 +476,7 @@ status_t post_remove_mail(Post *post, const char *tracking_number) {
     }
 
     if (found_idx == SIZE_MAX) {
-        return STATUS_ERR_INVALID_DATA;
+        return STATUS_ERR_NOT_FOUND;
     }
 
     mail_free(&post->mails[found_idx]);

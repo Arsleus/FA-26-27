@@ -37,7 +37,7 @@ static void print_mail(const Mail *mail) {
     if (mail == NULL) return;
     
     printf("  Трек-номер: %s\n", mail->tracking_number.data);
-    printf("  Адрес: г. %s, ул. %s, д. %u", 
+    printf("  Адрес: г. %s, ул. %s, д. %d", 
            mail->recipient.city.data, 
            mail->recipient.street.data, 
            mail->recipient.house_number);
@@ -46,7 +46,7 @@ static void print_mail(const Mail *mail) {
         printf(", корп. %s", mail->recipient.building.data);
     }
     
-    printf(", кв. %u, индекс: %s\n", 
+    printf(", кв. %d, индекс: %s\n", 
            mail->recipient.apartment_number, 
            mail->recipient.postal_code.data);
            
@@ -78,20 +78,44 @@ int main(void) {
     }
 
     printf("Номер дома: ");
-    unsigned int house = 0;
-    scanf("%u", &house);
-    getchar(); 
+    int house = 0;
+    if (scanf("%d", &house) != 1 || house <= 0) {
+        fprintf(stderr, "Ошибка ввода номера дома\n");
+        free(city);
+        free(street);
+        return 1;
+    }
+    getchar();
 
     printf("Корпус (если есть): ");
     char *building = read_string();
+    if (building == NULL) {
+        fprintf(stderr, "Ошибка выделения памяти\n");
+        free(city);
+        free(street);
+        return 1;
+    }
 
     printf("Квартира: ");
-    unsigned int apt = 0;
-    scanf("%u", &apt);
+    int apt = 0;
+    if (scanf("%d", &apt) != 1 || apt <= 0) {
+        fprintf(stderr, "Ошибка ввода номера квартиры\n");
+        free(city);
+        free(street);
+        free(building);
+        return 1;
+    }
     getchar();
 
     printf("Индекс: ");
     char *postal = read_string();
+    if (postal == NULL) {
+        fprintf(stderr, "Ошибка выделения памяти\n");
+        free(city);
+        free(street);
+        free(building);
+        return 1;
+    }
 
     Address office_addr = {0};
     status_t st = address_create(&office_addr, city, street, house, building, apt, postal);
@@ -139,20 +163,52 @@ int main(void) {
                 printf("Добавление письма\n");
                 printf("Город получателя: ");
                 char *rcity = read_string();
+                if (rcity == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    break;
+                }
                 printf("Улица: ");
                 char *rstreet = read_string();
+                if (rstreet == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    free(rcity);
+                    break;
+                }
                 printf("Номер дома: ");
-                unsigned int rhouse = 0;
-                scanf("%u", &rhouse);
+                int rhouse = 0;
+                if (scanf("%d", &rhouse) != 1 || rhouse <= 0) {
+                    fprintf(stderr, "Ошибка ввода номера дома получателя\n");
+                    free(rcity);
+                    free(rstreet);
+                    break;
+                }
                 getchar();
                 printf("Корпус (если есть): ");
                 char *rbuilding = read_string();
+                if (rbuilding == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    free(rcity);
+                    free(rstreet);
+                    break;
+                }
                 printf("Квартира: ");
-                unsigned int rapt = 0;
-                scanf("%u", &rapt);
+                int rapt = 0;
+                if (scanf("%d", &rapt) != 1 || rapt <= 0) {
+                    fprintf(stderr, "Ошибка ввода номера квартиры получателя\n");
+                    free(rcity);
+                    free(rstreet);
+                    break;
+                }
                 getchar();
                 printf("Индекс получателя: ");
                 char *rpostal = read_string();
+                if (rpostal == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    free(rcity);
+                    free(rstreet);
+                    free(rbuilding);
+                    break;
+                }
 
                 Address rec_addr = {0};
                 st = address_create(&rec_addr, rcity, rstreet, rhouse, rbuilding, rapt, rpostal);
@@ -169,15 +225,37 @@ int main(void) {
 
                 printf("Вес письма: ");
                 double weight = 0.0;
-                scanf("%lf", &weight);
+                if (scanf("%lf", &weight) != 1) {
+                    fprintf(stderr, "Ошибка ввода веса письма\n");
+                    address_free(&rec_addr);
+                    break;
+                }
                 getchar();
 
                 printf("Трек-номер: ");
                 char *tracking = read_string();
+                if (tracking == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    address_free(&rec_addr);
+                    break;
+                }
                 printf("Время заказа (dd:MM:yyyy hh:mm:ss): ");
                 char *created = read_string();
+                if (created == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    free(tracking);
+                    address_free(&rec_addr);
+                    break;
+                }
                 printf("Время вручения (если доставлено): ");
                 char *delivered = read_string();
+                if (delivered == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    free(tracking);
+                    free(created);
+                    address_free(&rec_addr);
+                    break;
+                }
 
                 Mail new_mail = {0};
                 st = mail_create(&new_mail, &rec_addr, weight, MAIL_WEIGHT_EPSILON, tracking, created, delivered);
@@ -204,6 +282,10 @@ int main(void) {
                 printf("Удаление письма\n");
                 printf("Введите трек-номер для удаления: ");
                 char *del_track = read_string();
+                if (del_track == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    break;
+                }
                 if (del_track != NULL) {
                     st = post_remove_mail(&my_post, del_track);
                     if (st == STATUS_OK) {
@@ -221,6 +303,10 @@ int main(void) {
                 printf("Поиск письма\n");
                 printf("Введите трек-номер: ");
                 char *search_track = read_string();
+                if (search_track == NULL) {
+                    fprintf(stderr, "Ошибка выделения памяти\n");
+                    break;
+                }
                 if (search_track != NULL) {
                     Mail *found_mail = NULL;
                     st = post_find_by_tracking(&my_post, search_track, &found_mail);

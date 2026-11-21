@@ -22,9 +22,9 @@ typedef struct {
 typedef struct {
     String city;
     String street;
-    unsigned int house_number;
+    int house_number;
     String building;
-    unsigned int apartment_number;
+    int apartment_number;
     String postal_code;
 } Address;
 
@@ -50,7 +50,7 @@ status_t string_copy(String *dest, const String *src);
 status_t string_copy_new(const String *src, String **out_str);
 status_t string_concat(String *dest, const String *src);
 
-status_t address_create(Address *addr, const char *city, const char *street, unsigned int house, const char *building, unsigned int apt, const char *postal);
+status_t address_create(Address *addr, const char *city, const char *street, int house, const char *building, int apt, const char *postal);
 void address_free(Address *addr);
 status_t mail_create(Mail *mail, const Address *recipient, double weight, double epsilon, const char *tracking, const char *created, const char *delivered);
 void mail_free(Mail *mail);
