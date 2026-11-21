@@ -29,6 +29,7 @@ static size_t read_size(void) {
 int main(int argc, char *argv[]) {
     if (argc != 1) {
         fprintf(stderr, "Ошибка ввода\n");
+        fprintf(stderr, "%s\n", argv[0]);
         return 1;
     }
     size_t n = read_size();
