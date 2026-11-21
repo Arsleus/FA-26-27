@@ -26,7 +26,11 @@ static size_t read_size(void) {
     return result;
 }
 
-int main(void) {
+int main(int argc, char *argv[]) {
+    if (argc != 1) {
+        fprintf(stderr, "Ошибка ввода\n");
+        return 1;
+    }
     size_t n = read_size();
     size_t k = read_size();
 
