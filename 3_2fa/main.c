@@ -32,6 +32,7 @@ int main(int argc, char *argv[]) {
         fprintf(stderr, "%s\n", argv[0]);
         return 1;
     }
+
     size_t n = read_size();
     size_t k = read_size();
 
@@ -52,11 +53,19 @@ int main(int argc, char *argv[]) {
     }
 
     for (size_t i = 0; i < n; i++) {
-        unsigned int id = 0;
+        size_t id_raw = read_size();
         unsigned int start_h = 0, start_m = 0;
         unsigned int finish_h = 0, finish_m = 0;
         
-        if (scanf("%u %u:%u %u:%u", &id, &start_h, &start_m, &finish_h, &finish_m) != 5) {
+        if (id_raw == 0) {
+            fprintf(stderr, "id положительный должен быть\n");
+            free(talks);
+            return 1;
+        }
+
+        unsigned int id = (unsigned int)id_raw;
+
+        if (scanf(" %u:%u %u:%u", &start_h, &start_m, &finish_h, &finish_m) != 4) {
             fprintf(stderr, "Неверный формат ввода\n");
             free(talks);
             return 1;
