@@ -37,7 +37,7 @@ int main(int argc, char *argv[]) {
     size_t k = read_size();
 
     if (n == 0 || k == 0) {
-        fprintf(stderr, "n и k должны быть положительными числами в пределах SIZE_MAX\n");
+        fprintf(stderr, "Некорректные n и k\n");
         return 1;
     }
 
