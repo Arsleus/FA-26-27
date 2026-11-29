@@ -1,0 +1,5 @@
+1 Ivanov Ivan M8O-211 5 4 5 4 5
+2 Petrov Petr M8O-212 3 4 3 4 3
+3 Sidorov Petr M8O-211 5 5 5 5 5
+4 Smirnov Alex M8O-213 4 4 4 4 4
+5 Kuznetsov Dmitrii M8O-212 5 5 4 5 4
